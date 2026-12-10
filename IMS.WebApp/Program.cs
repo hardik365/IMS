@@ -15,6 +15,7 @@ builder.Services.AddTransient<IViewInventoriesByNameUseCase,ViewInventoriesByNam
 
 builder.Services.AddTransient<IAddInventoryUseCase, AddInventoryUseCase>();
 
+builder.Services.AddTransient<IEditInventoryUseCase, EditInventoryUseCase>();
 
 var app = builder.Build();
 
