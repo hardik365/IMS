@@ -1,7 +1,9 @@
-﻿@page "/editinventory"
+﻿@page "/editinventory/{invID:int}"
 
 <h3>EditInventory</h3>
-
+<br/>
+@InvID
 @code {
-
+    [Parameter]
+    public int InvID { get; set; }
 }
