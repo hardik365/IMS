@@ -64,6 +64,11 @@
     protected override async Task OnParametersSetAsync()
     {
         this.inventory ??= await ViewInventoryByIdUseCase.ExecuteAsync(this.InvID);
+
+        if(this.inventory is null)
+        {
+            NavigationManager.NotFound();
+        }
     }
 
     private async Task Update()

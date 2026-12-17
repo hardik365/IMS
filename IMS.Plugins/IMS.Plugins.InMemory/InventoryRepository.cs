@@ -40,9 +40,9 @@ namespace IMS.Plugins.InMemory
             return _inventories.Where(x => x.InventoryName.Contains(name, StringComparison.OrdinalIgnoreCase));
         }
 
-        public async Task<Inventory> GetInventoryByIdAsync(int inventoryID)
+        public async Task<Inventory?> GetInventoryByIdAsync(int inventoryID)
         {
-            return await Task.FromResult(_inventories.First(x => x.InventoryID == inventoryID));
+            return await Task.FromResult(_inventories.FirstOrDefault(x => x.InventoryID == inventoryID));
         }
 
         public Task UpdateInventoryAsync(Inventory inventory)
