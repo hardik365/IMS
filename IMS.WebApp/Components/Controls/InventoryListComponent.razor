@@ -1,7 +1,4 @@
-﻿
-@inject IViewInventoriesByNameUseCase ViewInventoriesByNameUseCase
-
-
+﻿@inject IViewInventoriesByNameUseCase ViewInventoriesByNameUseCase
 
 <table class="table">
     <thead>
@@ -21,15 +18,16 @@
             }
         }
     </tbody>
-
 </table>
 
 @code {
     private List<Inventory>? inventories;
 
-    protected override async Task OnInitializedAsync()
+    [Parameter]
+    public string? SearchInventoryFilter { get; set; }
+
+    protected override async Task OnParametersSetAsync()
     {
-        inventories = (await ViewInventoriesByNameUseCase.ExcuteAsync()).ToList();
+        inventories = (await ViewInventoriesByNameUseCase.ExcuteAsync(this.SearchInventoryFilter)).ToList();
     }
 }
-
