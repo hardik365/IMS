@@ -26,8 +26,12 @@
     [Parameter]
     public string? SearchInventoryFilter { get; set; }
 
+
+
     protected override async Task OnParametersSetAsync()
     {
-        inventories = (await ViewInventoriesByNameUseCase.ExcuteAsync(this.SearchInventoryFilter)).ToList();
+        inventories = (await ViewInventoriesByNameUseCase
+            .ExcuteAsync(this.SearchInventoryFilter))
+            .ToList();
     }
 }
